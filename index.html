@@ -1,0 +1,90 @@
+<html>
+	<head>
+		<title> Sum Finder app</title>
+		<style>
+			*{
+				font-size:70px;
+				text-align:center;
+				font-family:cambria;
+			}
+			body{
+				background-color:azure;
+			}
+		</style>
+	</head>
+	<body>	
+			<h1>Sum Finder App</h1>
+			<form onsubmit = "find(event)">
+				<input type="number"
+				id="num"
+				placeholder="enter the integer"
+				/>
+				<br/><br/>
+				<input type="submit"
+					value="M1"
+				/>
+				<input type="submit"
+					value="M2"
+				/>
+				<input type="submit"
+					value="M3"
+				/>
+			</form>
+			<h2 id="msg"></h2>
+			<script>
+				function find(event)
+				{
+					event.preventDefault();
+					let num = document.getElementById("num");
+					let msg = document.getElementById("msg");
+					let action = document.activeElement.value;
+
+					if(num.value==="")
+					{
+						alert("please enter integer");
+						msg.textContent="";
+						num.focus();
+						return;
+					}
+					let n = parseInt(num.value);
+					if(n<1)
+					{
+						alert("n should not be less than 1");
+						msg.textContent="";
+						num.focus();
+						return;
+					}
+					if(action==="M1")
+					{
+						let i=1,sum=0;
+						while(i<=n)
+						{
+							sum=sum+i;
+							i++;
+						}
+						msg.textContent="M1->sum = "+sum
+					}
+					else if(action==="M2")
+					{
+						let i=1,sum=0;
+						do
+						{
+							sum=sum+i;
+							i++;
+						}while(i<=n)
+						msg.textContent="M2->sum = "+sum;
+					}
+					else  if(action==="M3")
+					{
+						let sum=0;
+						for(let i =1;i<=n;i++)
+						{
+							sum=sum+i;
+						}
+						msg.textContent="M3->sum = "+sum;
+					}
+				}
+			</script>
+	</body>
+
+</html>
